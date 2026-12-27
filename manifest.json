@@ -1,0 +1,17 @@
+{
+  "name": "Dompet Stabil Premium",
+  "short_name": "Dompet Stabil",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#087f5b",
+  "description": "Pengelola keuangan pribadi offline-first",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

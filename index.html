@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#087f5b"><meta name="description" content="Dompet Stabil Premium — pengelola keuangan pribadi offline-first">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css">
+<title>Dompet Stabil Premium</title>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">◆</span><div><b>DOMPET STABIL</b><small>PREMIUM</small></div></div>
+    <nav id="sideNav"></nav>
+    <div class="side-foot"><span class="dot"></span> Data tersimpan di perangkat</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow" id="todayLabel">KEUANGAN PRIBADI</div><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="top-actions"><button class="icon-btn" id="themeBtn" title="Ganti tema">◐</button><button class="primary" id="quickAdd">＋ Catat transaksi</button></div>
+    </header>
+    <section id="view"></section>
+    <nav class="mobile-nav" id="mobileNav"></nav>
+    <footer>DOMPET STABIL PREMIUM <span>•</span> Local-first · Data Anda tetap di perangkat</footer>
+  </main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true"><div class="modal-head"><h2 id="modalTitle">Tambah</h2><button class="icon-btn" id="closeModal">✕</button></div><div id="modalBody"></div></section></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
