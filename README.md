@@ -73,3 +73,29 @@ Data disimpan di IndexedDB browser pada perangkat ini. Menghapus data situs/brow
 - Setelah aplikasi dibuka online sekali, aktifkan mode pesawat dan uji pemuatan aplikasi serta pencatatan transaksi.
 
 Tidak ada klaim bahwa integrasi eksternal atau pengujian perangkat fisik telah dilakukan.
+
+## Pembaruan v1.1 — harga pasar otomatis gratis
+
+Versi ini menambahkan endpoint serverless `api/quotes.js` dan tombol **Perbarui harga pasar** pada halaman Investasi.
+
+Sumber data:
+- Saham BEI: Yahoo Finance Chart (`KODE.JK`). Data bersifat indikatif/tertunda, bukan feed real-time resmi BEI. Gunakan kode seperti `BBCA`, `BBRI`, atau `TLKM`.
+- Crypto: CoinGecko public API tanpa API key untuk daftar simbol yang didukung (BTC, ETH, BNB, SOL, XRP, ADA, DOGE, TRX, TON, USDT, USDC, AVAX, LINK, DOT, LTC, BCH, SHIB, SUI, HBAR). Endpoint keyless memiliki pembatasan berbasis IP dan dapat terkena rate limit.
+- Emas: XAUS XAU spot dalam IDR per gram. Ini harga spot indikatif, bukan harga jual atau buyback Antam/toko emas.
+
+Aplikasi mencoba memperbarui harga saat dibuka, setiap 60 detik ketika halaman aktif, dan saat tombol ditekan. Harga dan sumber terakhir tersimpan di IndexedDB pada perangkat. Jika sumber gagal, harga terakhir tidak dihapus dan statusnya tetap menunjukkan pembaruan sebelumnya.
+
+### Deploy ke Vercel
+
+Pastikan folder `api/quotes.js` ikut berada di root repositori GitHub (sejajar dengan `index.html`, bukan di dalam folder lain). Vercel akan menjalankannya sebagai Node.js Function di alamat `/api/quotes`.
+
+Setelah commit, Vercel biasanya membuat deployment baru otomatis. Buka aplikasi dan halaman Investasi, lalu tekan **Perbarui harga pasar**.
+
+### Catatan penting
+
+- Untuk saham, masukkan jumlah dalam **lembar**, bukan lot. 1 lot = 100 lembar. Harga Yahoo Finance adalah harga per lembar.
+- Untuk emas, jumlah unit adalah gram.
+- Harga kripto adalah per 1 koin/token.
+- Sumber gratis dapat berubah, membatasi akses, terlambat, atau tidak tersedia. Status LIVE/DELAYED dan waktu sumber ditampilkan per aset.
+- Harga pasar referensi bukan harga eksekusi broker dan tidak termasuk biaya transaksi, spread, pajak, atau premium dealer.
+- Data keuangan pengguna tetap tersimpan lokal di browser (IndexedDB). Tetap lakukan backup sebelum perubahan besar.
